@@ -1,0 +1,40 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.error {
+  border-style: solid;
+  border-color: rgba(220, 38, 38, 0.35);
+  background: #fff;
+}
+
+.icon {
+  color: var(--color-muted-foreground);
+}
+
+.error .icon {
+  color: var(--color-destructive);
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.message {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--color-muted-foreground);
+}
+
+.action {
+  margin-top: var(--space-2);
+}

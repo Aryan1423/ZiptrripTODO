@@ -1,0 +1,83 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.row:last-child {
+  border-bottom: none;
+}
+
+.check,
+.chip,
+.lineTitle,
+.lineSub,
+.block,
+.blockTall,
+.blockTitle {
+  background: linear-gradient(90deg, var(--color-muted) 25%, #e9eef4 50%, var(--color-muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  flex: none;
+}
+.lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.lineTitle {
+  height: 12px;
+  width: 60%;
+}
+.lineSub {
+  height: 10px;
+  width: 40%;
+}
+.chip {
+  width: 56px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  flex: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.blockTitle {
+  height: 28px;
+  width: 50%;
+}
+.block {
+  height: 40px;
+}
+.blockTall {
+  height: 96px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

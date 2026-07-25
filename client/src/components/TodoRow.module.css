@@ -1,0 +1,125 @@
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition);
+}
+.row:last-child {
+  border-bottom: none;
+}
+.row:hover {
+  background: var(--color-muted);
+}
+.busy {
+  opacity: 0.6;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+.title:hover {
+  color: var(--color-primary);
+}
+.done {
+  text-decoration: line-through;
+  color: var(--color-muted-foreground);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tags {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.tag {
+  font-size: var(--text-xs);
+  color: var(--color-muted-foreground);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+.due {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--color-muted-foreground);
+}
+.overdue {
+  color: var(--color-destructive);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'check main actions'
+      'check meta actions';
+    row-gap: var(--space-2);
+  }
+  .checkbox {
+    grid-area: check;
+  }
+  .main {
+    grid-area: main;
+  }
+  .meta {
+    grid-area: meta;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .actions {
+    grid-area: actions;
+  }
+  .description {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
