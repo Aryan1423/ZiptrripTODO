@@ -23,17 +23,6 @@ full browser navigation, not a client-side route change.
 
 ---
 
-## Screenshots
-
-> Placeholders — capture and drop images into `docs/screenshots/` and update these links.
-
-- Todo list page: `docs/screenshots/list.png`
-- Todo list (mobile, 375px): `docs/screenshots/list-mobile.png`
-- Todo detail page: `docs/screenshots/detail.png`
-- Empty / error / not-found states: `docs/screenshots/states.png`
-
----
-
 ## Features (overview)
 
 - Quick-add with an optional "More fields" panel (description, due date, tags)
@@ -72,7 +61,7 @@ Full details: [`docs/FEATURES.md`](docs/FEATURES.md).
 
 ## Prerequisites
 
-- **Node.js >= 22.5.0** (required for the built-in `node:sqlite` module).
+- **Node.js >= 22.5.0** .
   Check with `node --version`.
 - npm 10+ (ships with recent Node).
 
@@ -83,7 +72,6 @@ No external database server is required.
 ## Installation
 
 ```bash
-# From the repository root
 npm install
 ```
 
@@ -111,13 +99,6 @@ cp .env.example .env
 No manual setup needed — the schema is created automatically on first run.
 To load sample data:
 
-```bash
-npm run seed
-```
-
-(The seed is a no-op if the database already contains todos.)
-
----
 
 ## Development
 
@@ -131,20 +112,13 @@ npm run dev
 - API: http://localhost:3001/api/todos
 - Vite proxies `/api` to the Express server automatically.
 
-Run them separately if preferred:
-
-```bash
-npm run dev:server
-npm run dev:client
-```
-
 ---
 
 ## Production build & run
 
 ```bash
-npm run build   # builds the client (both HTML pages) and typechecks the server
-npm start       # starts Express, which serves the API AND the built client
+npm run build 
+npm start       
 ```
 
 Then open:
@@ -165,16 +139,6 @@ Then open:
 | `/api/todos/:id` | Read / update / delete one todo |
 | `/api/todos/clear-completed` | Bulk delete completed todos |
 | `/api/health` | Health check |
-
----
-
-## Testing
-
-```bash
-npm test                    # server + client
-npm run test --workspace server
-npm run test --workspace client
-```
 
 ---
 
